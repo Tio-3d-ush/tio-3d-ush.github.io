@@ -65,7 +65,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
 
   <p class="kick">// EL ARCADE DEL TÍO</p>
   <h1>Capa por capa</h1>
-  <p class="lead">Una impresora 3D trabaja así: capa sobre capa. Tocá la pantalla (o apretá la barra espaciadora) para soltar cada capa justo encima de la anterior. Si llegás a <b style="color:#3DDC84">15 capas</b>, el Tío te regala un descuento.</p>
+  <p class="lead">Una impresora 3D trabaja así: capa sobre capa. Tocá la pantalla (o apretá la barra espaciadora) para soltar cada capa justo encima de la anterior. Si llegás a <b style="color:#3DDC84">25 capas</b>, el Tío te regala un descuento.</p>
 
   <section class="game" aria-label="Juego Capa por capa">
     <div class="screen">
@@ -97,7 +97,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
   </section>
 
   <section class="cards" aria-label="Juegos del arcade">
-    <div class="card"><span class="tag">● JUGANDO AHORA</span><h3>Capa por capa</h3><p>Apilá capas como una impresora 3D. Llegá a 15 y ganá un descuento.</p></div>
+    <div class="card"><span class="tag">● JUGANDO AHORA</span><h3>Capa por capa</h3><p>Apilá capas como una impresora 3D. Llegá a 25 y ganá un descuento.</p></div>
     <div class="card"><span class="tag soon">● PRÓXIMAMENTE</span><h3>¡Spaghetti!</h3><p>Las impresoras del Tío empiezan a fallar. Salvá cada impresión antes de que se arme el spaghetti.</p></div>
     <div class="card"><span class="tag soon">● PRÓXIMAMENTE</span><h3>Los pedidos del Tío</h3><p>Llegan pedidos de colores. Cargá el AMS correcto y mandá a imprimir antes de que se acabe el tiempo.</p></div>
   </section>
@@ -106,7 +106,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
 
 <script>
 (function(){
-  var GOAL = 15, CODE = 'TIOCAPA10';
+  var GOAL = 25, CODE = 'TIOCAPA10';
   var WA = 'https://wa.me/5492901512992?text=';
   var cv = document.getElementById('c'), ctx = cv.getContext('2d');
   var W = 420, H = 600, LH = 24, BASE = H - 70;
@@ -115,15 +115,15 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
   cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
   var $ = function(id){ return document.getElementById(id); };
   var best = 0;
-  try { best = parseInt(localStorage.getItem('tio-capa-best') || '0', 10) || 0; } catch(e) {}
+  try { best = parseInt(localStorage.getItem('tio-capa-best2') || '0', 10) || 0; } catch(e) {}
   $('best').textContent = best;
 
   var stack, cur, dir, speed, falling, sparks, camY, camTarget, state, score, perfectRun, last;
 
   function reset(){
-    stack = [{x: 110, w: 200, c: '#2C3A48'}];
+    stack = [{x: 125, w: 170, c: '#2C3A48'}];
     falling = []; sparks = []; camY = 0; camTarget = 0; score = 0; perfectRun = 0;
-    speed = 150; dir = 1;
+    speed = 190; dir = 1;
     newLayer();
     $('score').textContent = 0;
   }
@@ -155,7 +155,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
       falling.push({x: cur.x, w: cur.w, c: cur.c, y: y, vy: 0, r: 0});
       return gameOver();
     }
-    if (Math.abs(cur.x - top.x) < 5){
+    if (Math.abs(cur.x - top.x) < 3){
       cur.x = top.x; perfectRun++; score += 2;
       for (var i = 0; i < 14; i++) sparks.push({x: cur.x + Math.random() * cur.w, y: y + LH / 2, vx: (Math.random() - .5) * 4, vy: -Math.random() * 3 - 1, l: 1});
       say('perfect'); tioAnim('hop');
@@ -169,7 +169,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
     stack.push({x: cur.x, w: cur.w, c: cur.c});
     $('score').textContent = stack.length - 1;
     if (stack.length - 1 === GOAL){ say('win'); tioAnim('hop', '../img/tio-guino.webp'); }
-    speed = Math.min(150 + (stack.length - 1) * 11, 460);
+    speed = Math.min(190 + (stack.length - 1) * 16, 640);
     dir = Math.random() < .5 ? 1 : -1;
     camTarget = Math.max(0, (stack.length + 1) * LH - (H - 70) * 0.6);
     newLayer();
@@ -177,16 +177,17 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
 
   var tiers = [
     [0, 'Un posavasos', 'Bueno, todo gran maker empezó por algo.'],
-    [5, 'Un llavero', 'Chiquito pero con onda. ¡Seguí practicando!'],
-    [10, 'Un mate', 'Listo para cebar. Ya le estás agarrando la mano.'],
-    [15, 'Un faro del fin del mundo', '¡Impresión de nivel! El Tío está orgulloso.'],
-    [25, '¡Un dragón articulado!', 'Esto ya es nivel maestro del taller.']
+    [6, 'Un llavero', 'Chiquito pero con onda. ¡Seguí practicando!'],
+    [12, 'Un mate', 'Listo para cebar. Ya le estás agarrando la mano.'],
+    [18, 'Un barco pirata', '¡Casi! Te faltó poquito para el descuento.'],
+    [25, 'Un faro del fin del mundo', '¡Impresión de nivel! El Tío está orgulloso.'],
+    [35, '¡Un dragón articulado!', 'Esto ya es nivel maestro del taller.']
   ];
   function gameOver(){
     state = 'over';
     var n = stack.length - 1, t = tiers[0];
     for (var i = 0; i < tiers.length; i++) if (n >= tiers[i][0]) t = tiers[i];
-    if (n > best){ best = n; try { localStorage.setItem('tio-capa-best', String(best)); } catch(e) {} $('best').textContent = best; }
+    if (n > best){ best = n; try { localStorage.setItem('tio-capa-best2', String(best)); } catch(e) {} $('best').textContent = best; }
     $('result').textContent = t[1];
     $('resultTxt').textContent = n + (n === 1 ? ' capa. ' : ' capas. ') + t[2];
     var won = n >= GOAL;
