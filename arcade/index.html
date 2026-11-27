@@ -77,11 +77,11 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
         <button class="btn red" id="play">Empezar a imprimir</button>
       </div>
       <div class="overlay" id="over" hidden>
-        <p style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#3DDC84;letter-spacing:2px">TU IMPRESIÓN VIRTUAL</p>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#3DDC84;letter-spacing:2px">IMPRESIÓN TERMINADA</p>
         <h2 id="result">Un llavero</h2>
         <p id="resultTxt"></p>
         <div id="prize" hidden style="display:flex;flex-direction:column;align-items:center;gap:10px">
-          <p>¡Ganaste un premio real! Usá este código para tener 10% de descuento en tu primer pedido:</p>
+          <p>¡Ganaste! Usá este código para tener 10% de descuento en tu primer pedido:</p>
           <span class="code" id="code">TIOCAPA10</span>
           <a class="btn green" id="claim" href="#">Canjear por WhatsApp</a>
         </div>
@@ -92,7 +92,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
     <div class="side">
       <div class="bubble" id="bubble" role="status" aria-live="polite">¿Arrancamos, sobrino?</div>
       <img class="tio" id="tio" src="../img/tio-hero.webp" alt="El Tío mirando tu impresión">
-      <p class="rules">Capa perfecta: no se achica y el Tío festeja. Al final, el Tío te muestra qué pieza imprimiste en la pantalla según cuánto llegaste. Son impresiones virtuales: el premio real es el 10% de descuento al llegar a 25 capas.</p>
+      <p class="rules">Capa perfecta: no se achica y el Tío festeja. Al final, el Tío te muestra qué pieza imprimiste según cuánto llegaste.</p>
     </div>
   </section>
 
@@ -189,7 +189,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
     for (var i = 0; i < tiers.length; i++) if (n >= tiers[i][0]) t = tiers[i];
     if (n > best){ best = n; try { localStorage.setItem('tio-capa-best2', String(best)); } catch(e) {} $('best').textContent = best; }
     $('result').textContent = 'Imprimiste ' + t[1].charAt(0).toLowerCase() + t[1].slice(1);
-    $('resultTxt').textContent = n + (n === 1 ? ' capa. ' : ' capas. ') + t[2] + (n < GOAL ? ' Llegá a ' + GOAL + ' capas para ganar el descuento real.' : '');
+    $('resultTxt').textContent = n + (n === 1 ? ' capa. ' : ' capas. ') + t[2] + (n < GOAL ? ' Llegá a ' + GOAL + ' para el descuento.' : '');
     var won = n >= GOAL;
     $('prize').hidden = !won;
     if (won){
