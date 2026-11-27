@@ -77,11 +77,11 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
         <button class="btn red" id="play">Empezar a imprimir</button>
       </div>
       <div class="overlay" id="over" hidden>
-        <p style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#3DDC84;letter-spacing:2px">IMPRESIÓN TERMINADA</p>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#3DDC84;letter-spacing:2px">TU IMPRESIÓN VIRTUAL</p>
         <h2 id="result">Un llavero</h2>
         <p id="resultTxt"></p>
         <div id="prize" hidden style="display:flex;flex-direction:column;align-items:center;gap:10px">
-          <p>¡Ganaste! Usá este código en tu primer pedido:</p>
+          <p>¡Ganaste un premio real! Usá este código para tener 10% de descuento en tu primer pedido:</p>
           <span class="code" id="code">TIOCAPA10</span>
           <a class="btn green" id="claim" href="#">Canjear por WhatsApp</a>
         </div>
@@ -92,7 +92,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
     <div class="side">
       <div class="bubble" id="bubble" role="status" aria-live="polite">¿Arrancamos, sobrino?</div>
       <img class="tio" id="tio" src="../img/tio-hero.webp" alt="El Tío mirando tu impresión">
-      <p class="rules">Capa perfecta: no se achica y el Tío festeja. Al final, el Tío abre la impresora y te muestra qué pieza salió según cuánto llegaste.</p>
+      <p class="rules">Capa perfecta: no se achica y el Tío festeja. Al final, el Tío te muestra qué pieza imprimiste en la pantalla según cuánto llegaste. Son impresiones virtuales: el premio real es el 10% de descuento al llegar a 25 capas.</p>
     </div>
   </section>
 
@@ -176,20 +176,20 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
   }
 
   var tiers = [
-    [0, 'Un posavasos', 'Bueno, todo gran maker empezó por algo.'],
-    [6, 'Un llavero', 'Chiquito pero con onda. ¡Seguí practicando!'],
-    [12, 'Un mate', 'Listo para cebar. Ya le estás agarrando la mano.'],
-    [18, 'Un barco pirata', '¡Casi! Te faltó poquito para el descuento.'],
-    [25, 'Un faro del fin del mundo', '¡Impresión de nivel! El Tío está orgulloso.'],
-    [35, '¡Un dragón articulado!', 'Esto ya es nivel maestro del taller.']
+    [0, 'un posavasos', 'Bueno, todo gran maker empezó por algo.'],
+    [6, 'un llavero', 'Chiquito pero con onda. ¡Seguí practicando!'],
+    [12, 'un mate', 'Listo para cebar. Ya le estás agarrando la mano.'],
+    [18, 'un barco pirata', '¡Casi!'],
+    [25, 'un faro del fin del mundo', '¡Impresión de nivel! El Tío está orgulloso.'],
+    [35, 'un dragón articulado', 'Esto ya es nivel maestro del taller.']
   ];
   function gameOver(){
     state = 'over';
     var n = stack.length - 1, t = tiers[0];
     for (var i = 0; i < tiers.length; i++) if (n >= tiers[i][0]) t = tiers[i];
     if (n > best){ best = n; try { localStorage.setItem('tio-capa-best2', String(best)); } catch(e) {} $('best').textContent = best; }
-    $('result').textContent = t[1];
-    $('resultTxt').textContent = n + (n === 1 ? ' capa. ' : ' capas. ') + t[2];
+    $('result').textContent = 'Imprimiste ' + t[1].charAt(0).toLowerCase() + t[1].slice(1);
+    $('resultTxt').textContent = n + (n === 1 ? ' capa. ' : ' capas. ') + t[2] + (n < GOAL ? ' Llegá a ' + GOAL + ' capas para ganar el descuento real.' : '');
     var won = n >= GOAL;
     $('prize').hidden = !won;
     if (won){
