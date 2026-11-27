@@ -1,2 +1,5 @@
-# tio-3d-ush.github.io
-"Web de Tío 3D – Diseño e impresión 3D en Ushuaia".
+# Tío 3D · El taller del Tío
+
+Web de Tío 3D: diseño e impresión 3D a medida en Ushuaia, Tierra del Fuego.
+
+Publicada en https://tio-3d-ush.github.io
