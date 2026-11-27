@@ -25,7 +25,18 @@ a{color:#3DDC84}a:hover{color:#7CF0AE}
 .grid-bg{background-image:linear-gradient(rgba(61,220,132,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,132,.06) 1px,transparent 1px);background-size:40px 40px}
 @media (prefers-reduced-motion:reduce){.tio,.led,.scan,.pulso{animation:none}}
 </style>
-<style>html{scroll-behavior:smooth}</style>
+<style>html{scroll-behavior:smooth}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.chip{background:#111821;color:#C9D3DD;border:1px solid #2C3A48;border-radius:999px;padding:10px 18px;font:500 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.chip.on{background:#3DDC84;color:#0A0E13;border-color:#3DDC84;font-weight:600}
+.obras{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.obra{margin:0;background:#111821;border:1px solid #1F2A36;border-radius:14px;overflow:hidden;transition:transform .2s}
+.obra:hover{transform:translateY(-4px)}
+.obra img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.obra figcaption{padding:14px 16px;font-weight:600;font-size:15px;line-height:1.35}
+.obra figcaption span{display:block;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11px;letter-spacing:1px;color:#3DDC84;text-transform:uppercase;margin-bottom:4px}
+.obra[hidden]{display:none}
+</style>
 </head>
 <body>
 <div class="grid-bg" style="min-height: 100vh; background-color: #0A0E13; color: #E8EDF2; font-family: Inter, system-ui, sans-serif; overflow: hidden">
@@ -162,11 +173,13 @@ a{color:#3DDC84}a:hover{color:#7CF0AE}
     <div style="flex: 1 1 420px; min-width: 0">
       <p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3DDC84; letter-spacing: 2px">// GALERÍA · RECIÉN SALIDO</p>
       <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 48px; line-height: 1.08">Recién salidos de<br>la cama caliente</h2>
-      <p style="margin: 18px 0 0; max-width: 460px; font-size: 17px; line-height: 1.55; color: #B8C4CF">Lo último que sacó el Tío de las máquinas. Cada pieza nueva que sale del taller aparece acá.</p>
+      <p style="margin: 18px 0 0; max-width: 460px; font-size: 17px; line-height: 1.55; color: #B8C4CF">Algunos de los trabajos que salieron del taller del Tío. Filtrá por tipo y mirá lo que podemos hacer para vos.</p>
     </div>
   </div>
-  <a href="https://www.instagram.com/tio_3d/" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: #111821; border: 1px solid #1F2A36; border-radius: 14px; padding: 28px 32px; text-decoration: none; color: #E8EDF2">
-    <span style="font-size: 18px; line-height: 1.5">Mirá todos los trabajos recién salidos del taller en nuestro Instagram.</span>
+  <div class="chips" role="group" aria-label="Filtrar trabajos"><button type="button" class="chip on" data-cat="Todos">Todos</button><button type="button" class="chip" data-cat="Personalizados">Personalizados</button><button type="button" class="chip" data-cat="Empresas y clubes">Empresas y clubes</button><button type="button" class="chip" data-cat="Trofeos y medallas">Trofeos y medallas</button><button type="button" class="chip" data-cat="Deco y hogar">Deco y hogar</button><button type="button" class="chip" data-cat="Utilitarios">Utilitarios</button></div>
+  <div class="obras"><figure class="obra" data-cat="Personalizados"><img src="img/trabajos/caja-bauti.webp" alt="Caja para figuritas con nombre" loading="lazy"><figcaption><span>Personalizados</span>Caja para figuritas con nombre</figcaption></figure><figure class="obra" data-cat="Personalizados"><img src="img/trabajos/cajas-thiago-victoria.webp" alt="Cajas con nombre en tus colores" loading="lazy"><figcaption><span>Personalizados</span>Cajas con nombre en tus colores</figcaption></figure><figure class="obra" data-cat="Personalizados"><img src="img/trabajos/caja-thiago-azul.webp" alt="Caja con nombre, acabado brillante" loading="lazy"><figcaption><span>Personalizados</span>Caja con nombre, acabado brillante</figcaption></figure><figure class="obra" data-cat="Personalizados"><img src="img/trabajos/escarapelas.webp" alt="Escarapelas con nombre" loading="lazy"><figcaption><span>Personalizados</span>Escarapelas con nombre</figcaption></figure><figure class="obra" data-cat="Personalizados"><img src="img/trabajos/banderitas.webp" alt="Banderitas con nombre" loading="lazy"><figcaption><span>Personalizados</span>Banderitas con nombre</figcaption></figure><figure class="obra" data-cat="Personalizados"><img src="img/trabajos/letra-renata.webp" alt="Letra con nombre para cumpleaños" loading="lazy"><figcaption><span>Personalizados</span>Letra con nombre para cumpleaños</figcaption></figure><figure class="obra" data-cat="Empresas y clubes"><img src="img/trabajos/llaveros-nieve.webp" alt="Llaveros Nieve de Montaña" loading="lazy"><figcaption><span>Empresas y clubes</span>Llaveros Nieve de Montaña</figcaption></figure><figure class="obra" data-cat="Empresas y clubes"><img src="img/trabajos/llaveros-urc.webp" alt="Llaveros para URC" loading="lazy"><figcaption><span>Empresas y clubes</span>Llaveros para URC</figcaption></figure><figure class="obra" data-cat="Empresas y clubes"><img src="img/trabajos/llaveros-burguer.webp" alt="Llaveros para Buena Burguer" loading="lazy"><figcaption><span>Empresas y clubes</span>Llaveros para Buena Burguer</figcaption></figure><figure class="obra" data-cat="Empresas y clubes"><img src="img/trabajos/cartel-ccds.webp" alt="Cartel de cumpleaños para el CCDS" loading="lazy"><figcaption><span>Empresas y clubes</span>Cartel de cumpleaños para el CCDS</figcaption></figure><figure class="obra" data-cat="Trofeos y medallas"><img src="img/trabajos/trofeos-picadas.webp" alt="Trofeos Picadas del Fin del Mundo" loading="lazy"><figcaption><span>Trofeos y medallas</span>Trofeos Picadas del Fin del Mundo</figcaption></figure><figure class="obra" data-cat="Trofeos y medallas"><img src="img/trabajos/medallas-atletismo.webp" alt="Medallas Mini Atletismo 2025" loading="lazy"><figcaption><span>Trofeos y medallas</span>Medallas Mini Atletismo 2025</figcaption></figure><figure class="obra" data-cat="Deco y hogar"><img src="img/trabajos/cajoneras.webp" alt="Mini cajoneras" loading="lazy"><figcaption><span>Deco y hogar</span>Mini cajoneras</figcaption></figure><figure class="obra" data-cat="Deco y hogar"><img src="img/trabajos/pascua-conejos.webp" alt="Huevos de Pascua conejo" loading="lazy"><figcaption><span>Deco y hogar</span>Huevos de Pascua conejo</figcaption></figure><figure class="obra" data-cat="Deco y hogar"><img src="img/trabajos/huevera.webp" alt="Huevera para la heladera" loading="lazy"><figcaption><span>Deco y hogar</span>Huevera para la heladera</figcaption></figure><figure class="obra" data-cat="Deco y hogar"><img src="img/trabajos/varita.webp" alt="Varita mágica de estrella" loading="lazy"><figcaption><span>Deco y hogar</span>Varita mágica de estrella</figcaption></figure><figure class="obra" data-cat="Deco y hogar"><img src="img/trabajos/llaveros-animalitos.webp" alt="Llaveros de animalitos" loading="lazy"><figcaption><span>Deco y hogar</span>Llaveros de animalitos</figcaption></figure><figure class="obra" data-cat="Utilitarios"><img src="img/trabajos/apoya-celu-clips.webp" alt="Apoya celular y clips de bolsas" loading="lazy"><figcaption><span>Utilitarios</span>Apoya celular y clips de bolsas</figcaption></figure><figure class="obra" data-cat="Utilitarios"><img src="img/trabajos/apoya-celulares.webp" alt="Apoya celulares" loading="lazy"><figcaption><span>Utilitarios</span>Apoya celulares</figcaption></figure></div>
+  <a href="https://www.instagram.com/tio_3d/" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; background: #111821; border: 1px solid #1F2A36; border-radius: 14px; padding: 24px 28px; text-decoration: none; color: #E8EDF2">
+    <span style="font-size: 17px; line-height: 1.5">Lo último del taller, todos los días en Instagram.</span>
     <span style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #3DDC84">@tio_3d →</span>
   </a>
 </section>
@@ -242,5 +255,12 @@ a{color:#3DDC84}a:hover{color:#7CF0AE}
 <footer style="border-top: 1px solid #1F2A36; padding: 28px 32px; text-align: center; font-size: 14px; color: #9AA7B4">Tío 3D · Diseño e impresión 3D a medida · <span style="color: #3DDC84">Diseñado e impreso en el fin del mundo · Ushuaia, Argentina</span></footer>
 <div style="display: flex; height: 6px"><div style="flex: 1; background: #009246"></div><div style="flex: 1; background: #F4F5F0"></div><div style="flex: 1; background: #CE2B37"></div></div>
 </div>
+<script>
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-cat');
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
+  document.querySelectorAll('.obra').forEach(function(o){o.hidden=!(c==='Todos'||o.getAttribute('data-cat')===c);});
+});});
+</script>
 </body>
 </html>
