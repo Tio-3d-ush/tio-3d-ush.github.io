@@ -26,6 +26,14 @@ a{color:#3DDC84}a:hover{color:#7CF0AE}
 @media (prefers-reduced-motion:reduce){.tio,.led,.scan,.pulso{animation:none}}
 </style>
 <style>html{scroll-behavior:smooth}
+.navbar{position:sticky;top:0;z-index:50;background:rgba(10,14,19,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(61,220,132,.15)}
+section[id]{scroll-margin-top:88px}
+.fab{position:fixed;right:20px;z-index:60;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,.45);text-decoration:none;border:0;cursor:pointer}
+.fab-wa{bottom:20px;width:60px;height:60px;background:#25D366}
+.fab-wa:hover{transform:scale(1.06)}
+.fab-top{bottom:92px;width:46px;height:46px;background:#1F2A36;border:1px solid #2C3A48;opacity:0;pointer-events:none;transition:opacity .25s}
+.fab-top.show{opacity:1;pointer-events:auto}
+@media (max-width:700px){.navlink,.brandtxt{display:none}.navbar header{flex-wrap:nowrap !important}.navbar nav{gap:14px !important;flex-wrap:nowrap !important}.navbar nav a:last-child{padding:10px 14px !important;font-size:14px;white-space:nowrap}.navbar header{padding:10px 16px !important}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
 .chip{background:#111821;color:#C9D3DD;border:1px solid #2C3A48;border-radius:999px;padding:10px 18px;font:500 15px Inter,sans-serif;cursor:pointer;min-height:44px}
 .chip.on{background:#3DDC84;color:#0A0E13;border-color:#3DDC84;font-weight:600}
@@ -39,25 +47,27 @@ a{color:#3DDC84}a:hover{color:#7CF0AE}
 </style>
 </head>
 <body>
-<div class="grid-bg" style="min-height: 100vh; background-color: #0A0E13; color: #E8EDF2; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+<div class="grid-bg" style="min-height: 100vh; background-color: #0A0E13; color: #E8EDF2; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
 
 <!-- franja Italia -->
 <div style="display: flex; height: 6px"><div style="flex: 1; background: #009246"></div><div style="flex: 1; background: #F4F5F0"></div><div style="flex: 1; background: #CE2B37"></div></div>
 
 <!-- NAV -->
-<header style="max-width: 1240px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div class="navbar">
+<header style="max-width: 1240px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
   <a href="#inicio" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #E8EDF2">
-    <span style="background: #F4F5F0; border-radius: 10px; padding: 6px 10px; display: flex"><img src="img/logo-tio3d.png" alt="Logo de Tío 3D" style="height: 40px; width: auto; display: block"></span>
-    <span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 1px">TÍO 3D</span>
+    <span style="background: #F4F5F0; border-radius: 10px; padding: 5px 9px; display: flex"><img src="img/logo-tio3d.png" alt="Logo de Tío 3D" style="height: 34px; width: auto; display: block"></span>
+    <span class="brandtxt" style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 1px">TÍO 3D</span>
   </a>
   <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
-    <a href="#taller" style="color: #C9D3DD; text-decoration: none">El taller</a>
-    <a href="#trabajos" style="color: #C9D3DD; text-decoration: none">Trabajos</a>
-    <a href="#como" style="color: #C9D3DD; text-decoration: none">Cómo pedir</a>
+    <a class="navlink" href="#taller" style="color: #C9D3DD; text-decoration: none">El taller</a>
+    <a class="navlink" href="#trabajos" style="color: #C9D3DD; text-decoration: none">Trabajos</a>
+    <a class="navlink" href="#como" style="color: #C9D3DD; text-decoration: none">Cómo pedir</a>
     <a href="arcade/" style="color: #3DDC84; text-decoration: none; font-weight: 600">Arcade</a>
     <a href="#contacto" style="background: #CE2B37; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600">Pedí tu presupuesto</a>
   </nav>
 </header>
+</div>
 
 <!-- HERO -->
 <section id="inicio" style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; position: relative; z-index: 0">
@@ -261,6 +271,14 @@ document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click
   document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
   document.querySelectorAll('.obra').forEach(function(o){o.hidden=!(c==='Todos'||o.getAttribute('data-cat')===c);});
 });});
+</script>
+<a class="fab fab-wa" href="https://wa.me/5492901512992?text=%C2%A1Hola%20T%C3%ADo!%20Vengo%20de%20la%20web%20y%20quiero%20consultar%20por%20" aria-label="Escribinos por WhatsApp" target="_blank" rel="noopener">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
+<button type="button" class="fab fab-top" id="toTop" aria-label="Volver arriba"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DDC84" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<script>
+(function(){var b=document.getElementById('toTop');
+window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>600);},{passive:true});
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
 </script>
 </body>
 </html>
