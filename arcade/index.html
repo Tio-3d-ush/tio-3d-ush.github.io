@@ -40,6 +40,7 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px #3DDC84}
 .bubble{position:relative;background:#F4F5F0;color:#0A0E13;border-radius:16px;padding:16px 20px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:20px;max-width:320px;text-align:center;min-height:60px;display:flex;align-items:center;justify-content:center}
 .bubble:after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-12px;border:12px solid transparent;border-top-color:#F4F5F0;border-bottom:0}
 .tio{width:100%;max-width:330px;height:auto;margin-top:14px;filter:drop-shadow(0 0 24px rgba(61,220,132,.25));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.tio.escena{border-radius:16px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 60%,transparent 100%)}
 .tio.shake{animation:shake .5s ease-in-out 2}
 .tio.hop{animation:hop .45s ease-out}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) translateX(-6px)}75%{transform:rotate(5deg) translateX(6px)}}
@@ -118,8 +119,9 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
   var best = 0;
   try { best = parseInt(localStorage.getItem('tio-capa-best2') || '0', 10) || 0; } catch(e) {}
   $('best').textContent = best;
+  (new Image()).src = '../img/tio-salio-mal.webp';
   var retos = ['¿Estás a la altura del Tío? Llegá a 25 capas.','Te desafío: ¿podés imprimir un faro del fin del mundo?','Dicen que pocos pasan las 25 capas… ¿vos sí?','¿Sos capaz de lograr una creación épica? Demostralo.','A ver ese pulso: ¿te animás a llegar a 25?'];
-  function reto(){ return (best > 0 && Math.random() < .5) ? ('Tu récord es ' + best + (best === 1 ? ' capa' : ' capas') + '. ¿Lo superás?') : retos[Math.floor(Math.random() * retos.length)]; }
+  function reto(){ if (best === 0) return '¿Sos capaz de lograr una creación épica? Demostralo.'; return (Math.random() < .5) ? ('Tu récord es ' + best + (best === 1 ? ' capa' : ' capas') + '. ¿Lo superás?') : retos[Math.floor(Math.random() * retos.length)]; }
   $('bubble').textContent = reto();
 
   var stack, cur, dir, speed, falling, sparks, camY, camTarget, state, score, perfectRun, last;
@@ -147,6 +149,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
   function tioAnim(cls, src){
     var t = $('tio');
     if (src && t.getAttribute('src') !== src) t.setAttribute('src', src);
+    if (src) t.classList.toggle('escena', src.indexOf('salio-mal') > -1);
     t.classList.remove('shake','hop'); void t.offsetWidth; if (cls) t.classList.add(cls);
   }
 
@@ -201,7 +204,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
       $('claim').href = WA + encodeURIComponent('¡Hola Tío! Hice ' + n + ' capas en el Arcade y gané el código ' + CODE + '. Quiero consultar por ');
       tioAnim('hop', '../img/tio-guino.webp'); say('win');
     } else {
-      tioAnim('shake', '../img/tio-hero.webp'); say('fail');
+      tioAnim('shake', '../img/tio-salio-mal.webp'); say('fail');
     }
     setTimeout(function(){ $('over').hidden = false; $('again').focus(); }, 900);
   }
