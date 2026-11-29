@@ -91,7 +91,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
     </div>
 
     <div class="side">
-      <div class="bubble" id="bubble" role="status" aria-live="polite">¿Arrancamos, sobrino?</div>
+      <div class="bubble" id="bubble" role="status" aria-live="polite">¿Estás a la altura del Tío? Llegá a 25 capas.</div>
       <img class="tio" id="tio" src="../img/tio-hero.webp" alt="El Tío mirando tu impresión">
       <p class="rules">Capa perfecta: no se achica y el Tío festeja. Al final, el Tío te muestra qué pieza imprimiste según cuánto llegaste.</p>
     </div>
@@ -118,6 +118,9 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
   var best = 0;
   try { best = parseInt(localStorage.getItem('tio-capa-best2') || '0', 10) || 0; } catch(e) {}
   $('best').textContent = best;
+  var retos = ['¿Estás a la altura del Tío? Llegá a 25 capas.','Te desafío: ¿podés imprimir un faro del fin del mundo?','Dicen que pocos pasan las 25 capas… ¿vos sí?','¿Sos capaz de lograr una creación épica? Demostralo.','A ver ese pulso: ¿te animás a llegar a 25?'];
+  function reto(){ return (best > 0 && Math.random() < .5) ? ('Tu récord es ' + best + (best === 1 ? ' capa' : ' capas') + '. ¿Lo superás?') : retos[Math.floor(Math.random() * retos.length)]; }
+  $('bubble').textContent = reto();
 
   var stack, cur, dir, speed, falling, sparks, camY, camTarget, state, score, perfectRun, last;
 
@@ -206,7 +209,7 @@ footer{border-top:1px solid #1F2A36;padding:24px;text-align:center;font-size:14p
   function start(){
     reset(); state = 'play';
     $('start').hidden = true; $('over').hidden = true;
-    $('bubble').textContent = '¡Dale, soltá la primera capa!';
+    $('bubble').textContent = ['¡A ver ese pulso!','Mostrá de qué estás hecho.','Concentración, que arranca la impresión.'][Math.floor(Math.random() * 3)];
     tioAnim(null, '../img/tio-hero.webp');
     cv.focus();
   }
