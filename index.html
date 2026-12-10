@@ -87,7 +87,7 @@ if(t){a.textContent=t;a.hidden=false;}})();</script>
 <section id="inicio" style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; position: relative; z-index: 0">
   <img src="img/logo-tio3d.png" alt="" aria-hidden="true" style="position: absolute; z-index: -1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1150px, 120%); height: auto; opacity: 0.16; pointer-events: none">
   <div style="flex: 1 1 520px; min-width: 0">
-    <p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3DDC84; letter-spacing: 2px"><span class="led" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #3DDC84; margin-right: 10px; vertical-align: middle"></span>TALLER ONLINE · USHUAIA, TIERRA DEL FUEGO</p>
+    <p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3DDC84; letter-spacing: 2px"><span class="led" id="hero-led" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #3DDC84; margin-right: 10px; vertical-align: middle"></span><span id="hero-st">TALLER ONLINE</span> · USHUAIA, TIERRA DEL FUEGO</p>
     <h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 76px); line-height: 1.02; letter-spacing: -1px">Bienvenido al<br>taller del <span style="color: #3DDC84">Tío</span>.</h1>
     <p style="margin: 24px 0 0; max-width: 520px; font-size: 19px; line-height: 1.55; color: #B8C4CF">Diseño e impresión 3D a medida. Traé tu idea, un dibujo o una foto: el Tío la modela, la imprime y te la entrega lista.</p>
     <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
@@ -118,28 +118,29 @@ if(t){a.textContent=t;a.hidden=false;}})();</script>
       <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9AA7B4">4 IMPRESORAS · BAMBU LAB · MULTICOLOR</p>
     </div>
           <p style="margin: -8px 0 24px; font-size: 16px; line-height: 1.55; color: #B8C4CF">Acá se mide, se ajusta y se imprime. Estas son las máquinas del Tío trabajando ahora mismo.</p>
+          <p id="st-resumen" hidden style="margin: -12px 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B98CFF; letter-spacing: 1px"></p>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
       
         <div style="background: #0A0E13; border: 1px solid #1F2A36; border-radius: 12px; padding: 20px">
-          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC84"><span class="led" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 8px"></span>ONLINE</p>
+          <p class="st-imp" data-i="0" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC84"><span class="led" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 8px"></span><b style="font-weight:500">ONLINE</b></p>
           <p style="margin: 10px 0 4px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 20px">Bambu Lab P2S</p>
           <p style="margin: 0; font-size: 14px; color: #9AA7B4">Con AMS 2 Pro y AMS HT: hasta muchos colores en una pieza</p>
         </div>
       
         <div style="background: #0A0E13; border: 1px solid #1F2A36; border-radius: 12px; padding: 20px">
-          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC84"><span class="led" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 8px"></span>ONLINE</p>
+          <p class="st-imp" data-i="1" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC84"><span class="led" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 8px"></span><b style="font-weight:500">ONLINE</b></p>
           <p style="margin: 10px 0 4px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 20px">Bambu Lab A1 Combo #1</p>
           <p style="margin: 0; font-size: 14px; color: #9AA7B4">Multicolor con AMS lite, cama de 256 mm</p>
         </div>
       
         <div style="background: #0A0E13; border: 1px solid #1F2A36; border-radius: 12px; padding: 20px">
-          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC84"><span class="led" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 8px"></span>ONLINE</p>
+          <p class="st-imp" data-i="2" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC84"><span class="led" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 8px"></span><b style="font-weight:500">ONLINE</b></p>
           <p style="margin: 10px 0 4px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 20px">Bambu Lab A1 Combo #2</p>
           <p style="margin: 0; font-size: 14px; color: #9AA7B4">Multicolor con AMS lite, cama de 256 mm</p>
         </div>
       
         <div style="background: #0A0E13; border: 1px solid #1F2A36; border-radius: 12px; padding: 20px">
-          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC84"><span class="led" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 8px"></span>ONLINE</p>
+          <p class="st-imp" data-i="3" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC84"><span class="led" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 8px"></span><b style="font-weight:500">ONLINE</b></p>
           <p style="margin: 10px 0 4px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 20px">Bambu Lab A1 mini</p>
           <p style="margin: 0; font-size: 14px; color: #9AA7B4">Piezas chicas y tandas rápidas</p>
         </div>
@@ -308,5 +309,19 @@ window.addEventListener('scroll',function(){b.classList.toggle('show',window.scr
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
 </script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.gtag)gtag('event','generate_lead',{method:'whatsapp'});});</script>
+<!-- ESTADO DE LAS IMPRESORAS: editar acá (produccion | online | mantenimiento) -->
+<script>(function(){
+var ESTADO=['produccion','produccion','produccion','produccion']; // P2S, A1 Combo #1, A1 Combo #2, A1 mini
+var V={produccion:['#B57BFF','ONLINE · EN PRODUCCIÓN'],online:['#3DDC84','ONLINE · DISPONIBLE'],mantenimiento:['#F5B83D','EN MANTENIMIENTO'],vacaciones:['#6B7785','DE VACACIONES · VUELVE EL 1/2']};
+var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Ushuaia'}));var k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+var vac=(k>=20261217&&k<=20270131);if(vac)ESTADO=ESTADO.map(function(){return 'vacaciones'});
+document.querySelectorAll('.st-imp').forEach(function(p){var e=V[ESTADO[+p.dataset.i]]||V.online;p.style.color=e[0];p.querySelector('.led').style.background=e[0];p.querySelector('b').textContent=e[1];});
+var r=document.getElementById('st-resumen'),n=ESTADO.filter(function(x){return x==='produccion'}).length;
+if(vac){r.textContent='// El taller descansa hasta el 1/2. Mandanos tu idea y la dejamos diseñada.';r.style.color='#9AA7B4';r.hidden=false;}
+else if(n===ESTADO.length){r.textContent='// TALLER AL 100 %: todas las impresoras en producción';r.hidden=false;}
+else if(n>0){r.textContent='// '+n+' de '+ESTADO.length+' impresoras en producción';r.hidden=false;}
+var hl=document.getElementById('hero-led'),hs=document.getElementById('hero-st');
+if(vac){hl.style.background='#6B7785';hs.textContent='TALLER DE VACACIONES';}else if(n===ESTADO.length){hl.style.background='#B57BFF';hs.textContent='TALLER A FULL';}
+})();</script>
 </body>
 </html>
